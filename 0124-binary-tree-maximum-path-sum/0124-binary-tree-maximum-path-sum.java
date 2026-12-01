@@ -14,18 +14,18 @@
  * }
  */
 class Solution {
-    public int solve(TreeNode root, int[] maxSum) {
+    public int maximumSum(TreeNode root, int[] maxSum) {
         if (root == null) {
             return 0;
         }
-        int leftSum = Math.max(0, solve(root.left, maxSum));
-        int rightSum = Math.max(0, solve(root.right, maxSum));
+        int leftSum = Math.max(0, maximumSum(root.left, maxSum));
+        int rightSum = Math.max(0, maximumSum(root.right, maxSum));
         maxSum[0] = Math.max(maxSum[0], leftSum + rightSum + root.val);
-        return Math.max(leftSum, rightSum) + root.val;
+        return root.val + Math.max(leftSum, rightSum);
     }
     public int maxPathSum(TreeNode root) {
         int[] maxSum = new int[]{Integer.MIN_VALUE};
-        solve(root, maxSum);
+        maximumSum(root, maxSum);
         return maxSum[0];
     }
 }
