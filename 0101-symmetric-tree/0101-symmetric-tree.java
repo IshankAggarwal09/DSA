@@ -24,9 +24,6 @@ class Solution {
         return isMirror(node1.left, node2.right) && isMirror(node1.right, node2.left);
     }
     public boolean isSymmetric(TreeNode root) {
-        if (root == null) {
-            return true;
-        }
         return isMirror(root.left, root.right);
     }
 }
