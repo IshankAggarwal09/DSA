@@ -3,9 +3,9 @@ class Solution {
         int prev = nums[start];
         int prev2 = 0;
         for (int i=start+1; i<=end; i++) {
-            int take = nums[i] + prev2;
-            int notTake = prev;
-            int curr = Math.max(take, notTake);
+            int pick = nums[i] + prev2;
+            int notPick = prev;
+            int curr = Math.max(pick, notPick);
             prev2 = prev;
             prev = curr;
         }
