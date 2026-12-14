@@ -1,19 +1,4 @@
 class Solution {
-    public int solve(int[][] matrix, int[][] dp, int i, int j) {
-        if (j < 0 || j >= matrix[0].length) {
-            return (int) 1e9;
-        }
-        if (i == 0) {
-            return matrix[i][j];
-        }
-        if (dp[i][j] != -1) {
-            return dp[i][j];
-        }
-        int moveUp = matrix[i][j] + solve(matrix, dp, i-1, j);
-        int moveLeftDiagonal = matrix[i][j] + solve(matrix, dp, i-1, j-1);
-        int moveRightDiagonal = matrix[i][j] + solve(matrix, dp, i-1, j+1);
-        return dp[i][j] = Math.min(moveUp, Math.min(moveLeftDiagonal, moveRightDiagonal));
-    }
     public int minFallingPathSum(int[][] matrix) {
         int m = matrix.length;
         int n = matrix[0].length;
