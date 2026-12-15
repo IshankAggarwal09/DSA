@@ -1,17 +1,19 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        int[][] dp = new int[n+1][5];
+        int[] ahead = new int[5];
+        int[] curr = new int[5];
         for (int i=n-1; i>=0; i--) {
             for (int j=0; j<4; j++) {
                 if (j % 2 == 0) {
-                    dp[i][j] = Math.max(-prices[i] + dp[i+1][j+1], dp[i+1][j]);
+                    curr[j] = Math.max(-prices[i] + ahead[j+1], ahead[j]);
                 }
                 else {
-                    dp[i][j] = Math.max(prices[i] + dp[i+1][j+1], dp[i+1][j]);
+                    curr[j] = Math.max(prices[i] + ahead[j+1], ahead[j]);
                 }
             }
+            ahead = curr;
         }
-        return dp[0][0];
+        return ahead[0];
     }
 }
