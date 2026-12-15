@@ -3,9 +3,9 @@ class Solution {
         int prev = nums[start];
         int prev2 = 0;
         for (int i=start+1; i<=end; i++) {
-            int pick = nums[i] + prev2;
-            int notPick = prev;
-            int curr = Math.max(pick, notPick);
+            int left = nums[i] + prev2;
+            int right = prev;
+            int curr = Math.max(left, right);
             prev2 = prev;
             prev = curr;
         }
@@ -16,6 +16,6 @@ class Solution {
         if (n == 1) {
             return nums[0];
         }
-        return Math.max(houseRobberI(nums, 1, n-1), houseRobberI(nums, 0, n-2));
+        return Math.max(houseRobberI(nums, 0, n-2), houseRobberI(nums, 1, n-1));
     }
 }
