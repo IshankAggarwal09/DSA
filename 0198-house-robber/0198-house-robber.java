@@ -1,22 +1,16 @@
 class Solution {
-    public int solve(int[] nums, int[] dp, int index) {
-        if (index == 0) {
-            return nums[index];
-        }
-        if (index < 0) {
-            return 0;
-        }
-        if (dp[index] != -1) {
-            return dp[index];
-        }
-        int left = solve(nums, dp, index-2) + nums[index];
-        int right = solve(nums, dp, index-1);
-        return dp[index] = Math.max(left, right);
-    }
     public int rob(int[] nums) {
         int n = nums.length;
         int[] dp = new int[n];
-        Arrays.fill(dp, -1);
-        return solve(nums, dp, n-1);
+        dp[0] = nums[0];
+        for (int i=1; i<n; i++) {
+            int left = nums[i];
+            if (i > 1) {
+                left += dp[i-2];
+            }
+            int right = dp[i-1];
+            dp[i] = Math.max(left, right);
+        }
+        return dp[n-1];
     }
 }
