@@ -2,18 +2,19 @@ class Solution {
     public int cherryPickup(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
-        int[][][] dp = new int[m][n][n];
+        int[][] ahead = new int[n][n];
         for (int j1=0; j1<n; j1++) {
             for (int j2=0; j2<n; j2++) {
                 if (j1 == j2) {
-                    dp[m-1][j1][j2] = grid[m-1][j1];
+                    ahead[j1][j2] = grid[m-1][j1];
                 }
                 else {
-                    dp[m-1][j1][j2] = grid[m-1][j1] + grid[m-1][j2];
+                    ahead[j1][j2] = grid[m-1][j1] + grid[m-1][j2];
                 }
             }
         }
         for (int i=m-2; i>=0; i--) {
+            int[][] curr = new int[n][n];
             for (int j1=0; j1<n; j1++) {
                 for (int j2=0; j2<n; j2++) {
                     int maximum = 0;
@@ -27,7 +28,7 @@ class Solution {
                                 value = grid[i][j1] + grid[i][j2];
                             }
                             if (j1+d1 >= 0 && j1+d1 < n && j2+d2 >=0 && j2+d2 < n) {
-                                value += dp[i+1][j1+d1][j2+d2];
+                                value += ahead[j1+d1][j2+d2];
                             }
                             else {
                                 value += (int) -1e8;
@@ -35,10 +36,11 @@ class Solution {
                             maximum = Math.max(maximum, value);
                         }
                     }
-                    dp[i][j1][j2] = maximum;
+                    curr[j1][j2] = maximum;
                 }
             }
+            ahead = curr;
         }
-        return dp[0][0][n-1];
+        return ahead[0][n-1];
     }
 }
