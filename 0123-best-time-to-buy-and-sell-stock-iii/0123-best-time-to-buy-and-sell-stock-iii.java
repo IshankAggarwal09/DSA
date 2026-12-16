@@ -1,23 +1,26 @@
 class Solution {
+    public int solve(int[] prices, int[][] dp, int day, int transaction) {
+        if (day == prices.length || transaction == 4) {
+            return 0;
+        }
+        if (dp[day][transaction] != -1) {
+            return dp[day][transaction];
+        }
+        if (transaction % 2 == 0) {
+            return dp[day][transaction] = Math.max(-prices[day] + solve(prices, dp, day+1, transaction+1), solve(prices, dp, day+1, transaction));
+        }
+        else {
+            return dp[day][transaction] = Math.max(prices[day] + solve(prices, dp, day+1, transaction+1), solve(prices, dp, day+1, transaction));
+        }
+    }
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        int[][] ahead = new int[2][3];
-        for (int day=n-1; day>=0; day--) {
-            int[][] curr = new int[2][3];
-            for (int buy=0; buy<2; buy++) {
-                for (int cap=1; cap<=2; cap++) {
-                    int profit = 0;
-                    if (buy == 1) {
-                        profit = Math.max(-prices[day] + ahead[0][cap], ahead[1][cap]);
-                    }
-                    else {
-                        profit = Math.max(prices[day] + ahead[1][cap-1], ahead[0][cap]);
-                    }
-                    curr[buy][cap] = profit;
-                }
+        int[][] dp = new int[n][4];
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<4; j++) {
+                dp[i][j] = -1;
             }
-            ahead = curr;
         }
-        return ahead[1][2];
+        return solve(prices, dp, 0, 0);
     }
 }
