@@ -15,7 +15,7 @@ class Solution {
                 }
                 int moveRightDiagonal = (int) 1e9;
                 if (j < n-1) {
-                    moveRightDiagonal = matrix[i][j] + dp[i-1][j+1];
+                   moveRightDiagonal = matrix[i][j] + dp[i-1][j+1];
                 }
                 dp[i][j] = Math.min(moveUp, Math.min(moveLeftDiagonal, moveRightDiagonal));
             }
