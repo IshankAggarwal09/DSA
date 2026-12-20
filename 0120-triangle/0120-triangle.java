@@ -1,16 +1,23 @@
 class Solution {
+    public int solve(List<List<Integer>> triangle, int i, int j, int[][] dp) {
+        if (i == triangle.size()) {
+            return 0;
+        }
+        if (dp[i][j] != Integer.MAX_VALUE) {
+            return dp[i][j];
+        }
+        int moveDown = triangle.get(i).get(j) + solve(triangle, i+1, j, dp);
+        int moveRightDiagonal = triangle.get(i).get(j) + solve(triangle, i+1, j+1, dp);
+        return dp[i][j] = Math.min(moveDown, moveRightDiagonal);
+    }
     public int minimumTotal(List<List<Integer>> triangle) {
         int n = triangle.size();
-        int[] ahead = new int[n+1];
-        for (int i=n-1; i>=0; i--) {
-            int[] curr = new int[n+1];
-            for (int j=0; j<=i; j++) {
-                int moveDown = triangle.get(i).get(j) + ahead[j];
-                int moveRightDiagonal = triangle.get(i).get(j) + ahead[j+1];
-                curr[j] = Math.min(moveDown, moveRightDiagonal);
+        int[][] dp = new int[n][n];
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<n; j++) {
+                dp[i][j] = Integer.MAX_VALUE;
             }
-            ahead = curr;
         }
-        return ahead[0];
+        return solve(triangle, 0, 0, dp);
     }
 }
