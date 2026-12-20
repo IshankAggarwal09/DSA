@@ -8,20 +8,22 @@ class Solution {
         if (sum % 2 != 0) {
             return false;
         }
-        boolean[][] dp = new boolean[n+1][sum/2+1];
+        boolean[] ahead = new boolean[sum/2+1];
         for (int i=0; i<=n; i++) {
-            dp[i][0] = true;
+            ahead[0] = true;
         }
         for (int i=n-1; i>=0; i--) {
+            boolean[] curr = new boolean[sum/2+1];
             for (int j=1; j<=sum/2; j++) {
                 boolean pick = false;
                 if (nums[i] <= j) {
-                    pick = dp[i+1][j-nums[i]];
+                    pick = ahead[j-nums[i]];
                 }
-                boolean notPick = dp[i+1][j];
-                dp[i][j] = pick || notPick;
+                boolean notPick = ahead[j];
+                curr[j] = pick || notPick;
             }
+            ahead = curr;
         }
-        return dp[0][sum/2];
+        return ahead[sum/2];
     }
 }
