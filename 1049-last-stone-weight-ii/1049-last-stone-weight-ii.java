@@ -5,23 +5,23 @@ class Solution {
         for (int stone : stones) {
             total += stone;
         }
-        boolean[][] dp = new boolean[n+1][total + 1];
-        for (int i=0; i<=n; i++) {
-            dp[i][0] = true;
-        }
+        boolean[] ahead = new boolean[total + 1];
+        ahead[0] = true;
         for (int i=n-1; i>=0; i--) {
+            boolean[] curr = new boolean[total + 1];
             for (int j=0; j<=total; j++) {
                 boolean pick = false;
                 if (stones[i] <= j) {
-                    pick = dp[i+1][j-stones[i]];
+                    pick = ahead[j-stones[i]];
                 }
-                boolean notPick = dp[i+1][j];
-                dp[i][j] = pick || notPick;
+                boolean notPick = ahead[j];
+                curr[j] = pick || notPick;
             }
+            ahead = curr;
         }
         int minimum = (int) 1e9;
         for (int s1=0; s1<=total/2; s1++) {
-            if (dp[0][s1] == true) {
+            if (ahead[s1] == true) {
                 minimum = Math.min(minimum, Math.abs((total-s1) - s1));
             }
         }
