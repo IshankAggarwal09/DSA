@@ -1,18 +1,19 @@
 class Solution {
     public double solve(int[] nums, int k, int index, double[][] dp) {
+        int n = nums.length;
         if (k == 1) {
             double sum = 0;
-            for (int i=index; i<nums.length; i++) {
+            for (int i=index; i<n; i++) {
                 sum += nums[i];
             }
-            return sum / (nums.length - index);
+            return sum / (n - index);
         }
         if (dp[index][k] != -1) {
             return dp[index][k];
         }
         double sum = 0;
         double maximum = 0;
-        for (int i=index; i<=nums.length-k; i++) {
+        for (int i=index; i<=n-k; i++) {
             sum += nums[i];
             double average = sum / (i - index + 1);
             double remaining = solve(nums, k-1, i+1, dp);
