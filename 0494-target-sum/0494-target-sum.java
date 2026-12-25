@@ -1,24 +1,4 @@
 class Solution {
-    public int solve(int[] nums, int sum, int index, int[][] dp) {
-        if (index == 0) {
-            if (sum == 0 && nums[0] == 0) {
-                return 2;
-            }
-            if (sum == 0 || nums[0] == sum) {
-                return 1;
-            }
-            return 0;
-        }
-        if (dp[index][sum] != -1) {
-            return dp[index][sum];
-        }
-        int take = 0;
-        if (nums[index] <= sum) {
-            take = solve(nums, sum-nums[index], index-1, dp);
-        }
-        int notTake = solve(nums, sum, index-1, dp);
-        return dp[index][sum] = take + notTake;
-    }
     public int findTargetSumWays(int[] nums, int target) {
         int n = nums.length;
         int total = 0;
@@ -29,9 +9,29 @@ class Solution {
             return 0;
         }
         int[][] dp = new int[n][(total - target) / 2 + 1];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<=(total-target)/2; j++) {
+                if (i == 0) {
+                    if (j == 0 && nums[0] == 0) {
+                        dp[i][j] = 2;
+                    }
+                    else if (j == 0 || nums[0] == j) {
+                        dp[i][j] = 1;
+                    }
+                    else {
+                        dp[i][j] = 0;
+                    }
+                }
+                else {
+                    int take = 0;
+                    if (nums[i] <= j) {
+                        take = dp[i-1][j-nums[i]];
+                    }
+                    int notTake = dp[i-1][j];
+                    dp[i][j] = take + notTake;
+                }
+            }
         }
-        return solve(nums, (total - target) / 2, n-1, dp);
+        return dp[n-1][(total - target) / 2];
     }
 }
