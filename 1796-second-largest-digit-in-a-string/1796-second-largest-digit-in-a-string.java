@@ -1,12 +1,21 @@
 class Solution {
     public int secondHighest(String s) {
-        List<Integer> digits = new ArrayList<>();
-        for (char c : s.toCharArray()) {
-            if (Character.isDigit(c)) digits.add(c - '0');
+        int[] freq = new int[10];
+        for (int i=0; i<s.length(); i++) {
+            if (s.charAt(i) >= '0' && s.charAt(i) <= '9') {
+                freq[s.charAt(i) - '0']++;
+            }
         }
-        digits.sort(Collections.reverseOrder());
-        for (int d : digits) {
-            if (d < digits.get(0)) return d;
+        boolean firstPass = false;
+        for (int i=9; i>=0; i--) {
+            if (freq[i] != 0) {
+                if (!firstPass) {
+                    firstPass = true;
+                }
+                else {
+                    return i;
+                }
+            }
         }
         return -1;
     }
