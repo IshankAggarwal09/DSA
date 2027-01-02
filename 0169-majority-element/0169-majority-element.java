@@ -7,7 +7,7 @@ class Solution {
                 candidate = num;
                 count = 1;
             }
-            else if (num == candidate) {
+            else if (candidate == num) {
                 count++;
             }
             else {
